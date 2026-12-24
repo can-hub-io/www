@@ -74,6 +74,16 @@
         <h3>From your own code</h3>
         <p>libcanhub embeds the whole client in C programs on Linux and Windows; python-can-hub plugs it into python-can as a native backend.</p>
       </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.4 7l9.2 4M7.4 17l9.2-4"/></svg></div>
+        <h3>Bridges and groups</h3>
+        <p>Inject one bus into another, or join several into one, across agents and sites. Id filters decide what crosses.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15l3-3 3 2 4-3"/></svg></div>
+        <h3>A panel for the fleet</h3>
+        <p>Watch the frames of a bus live, configure its bit rate, and manage permissions and bridges from the browser, with users and groups.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -87,7 +97,7 @@
     <div class="pieces">
       <a class="piece" href="{{ get_url(path='/docs/hub/') }}"><code>can-hub</code> <span class="arrow">→</span><p>The hub: registry, frame relay, admin plane.</p></a>
       <a class="piece" href="{{ get_url(path='/docs/agent/') }}"><code>can-hub-agent</code> <span class="arrow">→</span><p>Device daemon: exports local SocketCAN interfaces.</p></a>
-      <a class="piece" href="{{ get_url(path='/docs/client/') }}"><code>can-hub-client</code> <span class="arrow">→</span><p>Consumer: list, dump, send, attach, socketcand.</p></a>
+      <a class="piece" href="{{ get_url(path='/docs/client/') }}"><code>can-hub-client</code> <span class="arrow">→</span><p>Consumer: list, dump, send, configure, txn, attach, socketcand.</p></a>
       <a class="piece" href="{{ get_url(path='/docs/cli/') }}"><code>can-hub-cli</code> <span class="arrow">→</span><p>Hub administration over the local unix socket.</p></a>
       <a class="piece" href="{{ get_url(path='/docs/web/') }}"><code>can-hub-web</code> <span class="arrow">→</span><p>Web admin panel: REST API + live telemetry.</p></a>
       <a class="piece" href="{{ get_url(path='/api/') }}"><code>REST API</code> <span class="arrow">→</span><p>The contract behind the panel — browse it live.</p></a>
@@ -99,6 +109,28 @@
 </section>
 
 <section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Install</p>
+      <h2>One package per machine.</h2>
+      <p>Debian packages for amd64, arm64 and armhf, from a signed APT repository.</p>
+    </div>
+    <div class="terminal">
+      <div class="term-bar"><i></i><i></i><i></i><span>install.sh</span></div>
+<pre><span class="c"># add the repository</span>
+<span class="g">curl</span> -fsSL https://apt.can-hub.io/key.gpg | sudo tee /usr/share/keyrings/can-hub.gpg &gt;/dev/null
+<span class="g">echo</span> <span class="t">"deb [signed-by=/usr/share/keyrings/can-hub.gpg] https://apt.can-hub.io stable main"</span> | sudo tee /etc/apt/sources.list.d/can-hub.list
+<span class="g">sudo</span> apt update
+
+<span class="g">sudo</span> apt install can-hub          <span class="c"># the hub, its cli and the web panel</span>
+<span class="g">sudo</span> apt install can-hub-agent    <span class="c"># on each device</span>
+<span class="g">pip</span> install python-can-hub        <span class="c"># python-can backend</span></pre>
+    </div>
+    <p class="term-note">Other options, static binaries included: <a href="{{ get_url(path='/docs/installation/') }}">installation</a>.</p>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Try it on a virtual bus</p>
@@ -121,7 +153,7 @@
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="cta-band">
       <h2>Reach the buses of the things you build.</h2>

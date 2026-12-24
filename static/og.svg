@@ -15,7 +15,7 @@
   </g>
   <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
     <text x="560" y="300" font-size="104" font-weight="700" letter-spacing="-3" fill="#14201a">can<tspan fill="#0b6e3a">·</tspan>hub</text>
-    <text x="563" y="372" font-size="35" fill="#5b6b62">CAN bus over the network, done right.</text>
+    <text x="563" y="372" font-size="30" fill="#5b6b62">CAN bus over the network, done right.</text>
     <text x="563" y="430" font-size="26" fill="#0b6e3a" font-weight="600">can-hub.io</text>
   </g>
 </svg>
