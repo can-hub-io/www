@@ -14,7 +14,8 @@ with [Zola](https://www.getzola.org) and deployed on Cloudflare Pages.
   in the template, not markdown.
 - **Docs** under `/docs/` are pulled from the [can-hub
   repo](https://github.com/can-hub-io/can-hub) at build time by `build.sh`
-  (guides, the five tool references, the libraries and the wire protocol). Edit them **there**, never here — the fetched files are gitignored.
+  (guides, the five tool references, the libraries and the wire protocol). Edit
+  them **there**, never here — the fetched files are gitignored.
 - **API reference** at `/api/` renders `web/openapi.yaml` (also fetched at build)
   with [Scalar](https://github.com/scalar/scalar), pinned in
   `static/api-embed.html` with its integrity hash: update both together.
