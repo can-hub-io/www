@@ -130,6 +130,8 @@ section{padding:clamp(2.6rem,6vw,4.5rem) 0}
 .doc-layout{display:grid;grid-template-columns:230px 1fr;gap:2.5rem;align-items:start;padding:2.2rem 1.3rem 4rem}
 .doc-main{min-width:0}
 .doc-sidebar{position:sticky;top:74px}
+.doc-nav summary{display:none;cursor:pointer;font-weight:600;font-size:.95rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.doc-nav[open] summary{margin-bottom:1rem}
 .doc-sidebar .back{font-size:.85rem;color:var(--muted);display:inline-block;margin-bottom:1rem}
 .doc-sidebar h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:1.2rem 0 .4rem}
 .doc-sidebar a{display:block;color:var(--ink);font-size:.93rem;padding:.32rem .6rem;border-radius:8px;border-left:2px solid transparent}
@@ -153,7 +155,7 @@ section{padding:clamp(2.6rem,6vw,4.5rem) 0}
 .prose table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.93rem}
 .prose th,.prose td{border:1px solid var(--line);padding:.5rem .75rem;text-align:left}
 .prose th{background:var(--surface-2);font-weight:600}
-.prose img{border-radius:var(--radius)}
+.prose img{border-radius:var(--radius);border:1px solid var(--line)}
 .prose hr{border:none;border-top:1px solid var(--line);margin:2rem 0}
 
 /* doc index list */
@@ -174,6 +176,7 @@ section{padding:clamp(2.6rem,6vw,4.5rem) 0}
   .hero-art{order:-1}
   .footer-in{grid-template-columns:1fr 1fr}
   .doc-layout{grid-template-columns:minmax(0,1fr)}
+  .doc-nav summary{display:list-item}
   .doc-sidebar{position:static;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:.5rem}
 }
 @media(max-width:640px){

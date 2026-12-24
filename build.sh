@@ -26,6 +26,7 @@ fetch_doc() {
     curl -sf "$CODE_RAW/$repo_path" \
         | sed 's#](\.\./python/README\.md#](/docs/python/#g' \
         | sed 's#](\.\./doc/\([a-z][a-z0-9-]*\)\.md#](/docs/\1/#g' \
+        | sed 's#](images/#](/docs/images/#g' \
         | sed 's#](\.\./#](https://github.com/can-hub-io/can-hub/blob/main/#g' \
         | sed 's#](\([a-z][a-z0-9-]*\)\.md#](/docs/\1/#g' \
         | sed 's|\(](/docs/[a-z-]*/#[a-z0-9-]*\)--|\1-|g' \
@@ -52,6 +53,12 @@ fetch_doc python/README.md   "python-can-hub" python.md    16 "Native python-can
 
 # Internals
 fetch_doc doc/protocol.md "Wire protocol"  protocol.md 20 "The wire protocol, version 0 — independent implementations welcome (CC-BY-4.0)."
+
+# Images those docs show
+mkdir -p static/docs/images
+for image in $(grep -oh '/docs/images/[a-z0-9-]*\.png' content/docs/*.md | sort -u); do
+    curl -sf "$CODE_RAW/doc/images/${image##*/}" -o "static$image"
+done
 
 # OpenAPI spec consumed by the API reference
 curl -sf "$CODE_RAW/web/openapi.yaml" -o static/openapi.yaml
