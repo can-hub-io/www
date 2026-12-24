@@ -101,6 +101,7 @@ section{padding:clamp(2.6rem,6vw,4.5rem) 0}
 .term-bar i{width:11px;height:11px;border-radius:50%;background:#2f4339;display:inline-block}
 .term-bar span{margin-left:.5rem;color:#6f8479;font:600 .78rem var(--mono)}
 .terminal pre{margin:0;padding:1.2rem 1.3rem;overflow-x:auto;font:14px/1.7 var(--mono);color:#d6e6dd}
+.term-note{margin:1rem 0 0;color:var(--muted);font-size:.93rem}
 .terminal .c{color:#6f8479}
 .terminal .g{color:#5fd39a}
 .terminal .t{color:#3fd0c0}
@@ -126,7 +127,8 @@ section{padding:clamp(2.6rem,6vw,4.5rem) 0}
 .footer .lic{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
 
 /* ---------- docs ---------- */
-.doc-layout{display:grid;grid-template-columns:230px 1fr;gap:2.5rem;align-items:start;padding:2.2rem 0 4rem}
+.doc-layout{display:grid;grid-template-columns:230px 1fr;gap:2.5rem;align-items:start;padding:2.2rem 1.3rem 4rem}
+.doc-main{min-width:0}
 .doc-sidebar{position:sticky;top:74px}
 .doc-sidebar .back{font-size:.85rem;color:var(--muted);display:inline-block;margin-bottom:1rem}
 .doc-sidebar h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:1.2rem 0 .4rem}
@@ -161,7 +163,7 @@ section{padding:clamp(2.6rem,6vw,4.5rem) 0}
 .doc-cards strong{display:block;color:var(--ink)}
 .doc-cards span{color:var(--muted);font-size:.9rem}
 
-/* ---------- api (RapiDoc in an isolated iframe) ---------- */
+/* ---------- api (Scalar in an isolated iframe) ---------- */
 .api-bar{border-bottom:1px solid var(--line);background:var(--surface-2)}
 .api-bar .wrap{padding:.7rem 1.3rem}
 .api-frame{display:block;width:100%;border:0;height:calc(100vh - 96px);background:#fff}
@@ -171,12 +173,16 @@ section{padding:clamp(2.6rem,6vw,4.5rem) 0}
   .hero-in{grid-template-columns:1fr;gap:1.6rem}
   .hero-art{order:-1}
   .footer-in{grid-template-columns:1fr 1fr}
-  .doc-layout{grid-template-columns:1fr}
+  .doc-layout{grid-template-columns:minmax(0,1fr)}
   .doc-sidebar{position:static;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:.5rem}
 }
 @media(max-width:640px){
   .cards,.pieces,.doc-cards{grid-template-columns:1fr}
-  .links a:not(.gh){display:none}
+  .nav-in{gap:.5rem}
+  .links{gap:0}
+  .links a{padding:.45rem .5rem}
+  .prose table{display:block;overflow-x:auto}
+  .prose :not(pre)>code{overflow-wrap:anywhere}
   .footer-in{grid-template-columns:1fr}
 }
 

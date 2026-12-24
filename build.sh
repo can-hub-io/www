@@ -53,7 +53,7 @@ fetch_doc python/README.md   "python-can-hub" python.md    16 "Native python-can
 # Internals
 fetch_doc doc/protocol.md "Wire protocol"  protocol.md 20 "The wire protocol, version 0 — independent implementations welcome (CC-BY-4.0)."
 
-# OpenAPI spec consumed by the Redoc-rendered API reference
+# OpenAPI spec consumed by the API reference
 curl -sf "$CODE_RAW/web/openapi.yaml" -o static/openapi.yaml
 
 $ZOLA build
