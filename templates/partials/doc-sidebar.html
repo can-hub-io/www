@@ -4,6 +4,8 @@
 {% set libraries = ["libcanhub", "python"] %}
 {% set internals = ["protocol"] %}
 <aside class="doc-sidebar">
+<details class="doc-nav" open>
+  <summary>All documentation</summary>
   <a class="back" href="{{ get_url(path='/') }}">← Back home</a>
   <h4>Guides</h4>
   {% for slug in guides %}{% for p in docs.pages %}{% if p.slug == slug %}
@@ -23,4 +25,14 @@
   {%- endif %}{% endfor %}{% endfor %}
   <h4>Reference</h4>
   <a href="{{ get_url(path='/api/') }}"{% if current_path == '/api/' %} class="active"{% endif %}>REST API</a>
+</details>
+<script>
+  (function () {
+    var nav = document.querySelector('.doc-nav');
+    var wide = window.matchMedia('(min-width:901px)');
+    var fit = function () { nav.open = wide.matches; };
+    fit();
+    wide.addEventListener('change', fit);
+  })();
+</script>
 </aside>

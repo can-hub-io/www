@@ -5,3 +5,4 @@ public/
 content/docs/*.md
 !content/docs/_index.md
 static/openapi.yaml
+static/docs/
