@@ -11,6 +11,7 @@
   {% for slug in guides %}{% for p in docs.pages %}{% if p.slug == slug %}
   <a href="{{ p.permalink }}"{% if p.path == current_path %} class="active"{% endif %}>{{ p.title }}</a>
   {%- endif %}{% endfor %}{% endfor %}
+  <a href="{{ get_url(path='/esp32/') }}">ESP32 agent</a>
   <h4>Tool reference</h4>
   {% for slug in tools %}{% for p in docs.pages %}{% if p.slug == slug %}
   <a href="{{ p.permalink }}"{% if p.path == current_path %} class="active"{% endif %}>{{ p.title }}</a>
